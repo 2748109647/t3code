@@ -161,7 +161,8 @@ function terminalAuthCommand(
   const environmentPrefix = Object.entries(method.env ?? {}).map(
     ([name, value]) => `${name}=${shellDisplayToken(value)}`,
   );
-  const command = [spawn.command, ...spawn.args, ...(method.args ?? [])].map(shellDisplayToken);
+  // ACP AUTHENTICATION.md: a terminal method's args replace the launch args for the setup flow.
+  const command = [spawn.command, ...(method.args ?? spawn.args)].map(shellDisplayToken);
   const displayCommand = [...environmentPrefix, ...command].join(" ");
   return displayCommand.length <= MAX_COMMAND_LINE_LENGTH ? displayCommand : undefined;
 }

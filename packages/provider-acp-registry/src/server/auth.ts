@@ -222,7 +222,8 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
     const process = yield* pty.value
       .spawn({
         shell: resolved.spawn.command,
-        args: [...resolved.spawn.args, ...(method.args ?? [])],
+        // ACP AUTHENTICATION.md: a terminal method's args replace the launch args for the setup flow.
+        args: [...(method.args ?? resolved.spawn.args)],
         cwd: options.cwd,
         cols: 80,
         rows: 24,
